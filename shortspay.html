@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSADCHIIY — Шорти футер двунитка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({ publicKey: "KvHbAJIjwLc5d3-Tk" });
+        })();
+    </script>
+    
+    <style>
+        /* Обнулення та базові стилі */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #111111;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Шапка бренду */
+        header {
+            background-color: #ffffff;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+            }
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #111111;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666666;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        nav a:hover {
+            color: #111111;
+            transform: translateY(-1px);
+        }
+
+        .cart-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-link svg {
+            width: 22px;
+            height: 22px;
+            stroke: #666666;
+            transition: stroke 0.2s, transform 0.2s;
+        }
+
+        .cart-link:hover svg {
+            stroke: #111111;
+            transform: translateY(-1px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #111111;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .add-to-cart-btn {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1.5px solid #111111;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.2s, color 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        /* Головна сітка */
+        .wrapper {
+            max-width: 1280px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px;
+                margin: 20px auto;
+            }
+        }
+
+        /* Інтерактивний переглядач товару */
+        .preview-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .image-viewer {
+            background-color: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            height: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        .image-viewer img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Zoom-ефект наведення */
+        .image-viewer:hover img {
+            transform: scale(1.45);
+        }
+
+        /* Навігаційні стрілки */
+        .image-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+            color: #111111;
+            z-index: 10;
+        }
+
+        .image-nav-btn:hover {
+            background-color: rgba(255, 255, 255, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .image-nav-btn.prev {
+            left: 15px;
+        }
+
+        .image-nav-btn.next {
+            right: 15px;
+        }
+
+        /* Індикатор поточного фото */
+        .image-counter {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .viewer-hint {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #888888;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Права колонка — Оформлення та Оплата */
+        .checkout-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-section {
+                padding: 24px;
+            }
+        }
+
+        .badge {
+            background-color: #f0f0f0;
+            color: #111111;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #111111;
+        }
+
+        .product-desc {
+            color: #666666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        /* Вибір розміру */
+        .size-selector {
+            margin-bottom: 25px;
+        }
+
+        .size-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+            color: #333;
+        }
+
+        .sizes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-btn {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            color: #111111;
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .size-btn:hover {
+            border-color: #111111;
+        }
+
+        .size-btn.active {
+            background-color: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+
+        /* Платіжна форма */
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #444444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            background-color: #fafafa;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #111111;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(17,17,17,0.05);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Кнопка */
+        .pay-button {
+            background-color: #111111;
+            color: #ffffff;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pay-button:hover {
+            background-color: #2a2a2a;
+        }
+
+        .pay-button:active {
+            transform: scale(0.99);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #888888;
+            margin-top: 16px;
+        }
+
+        /* Модальне вікно успішної оплати */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            color: #22c55e;
+            margin-bottom: 20px;
+            animation: scaleUp 0.5s ease;
+        }
+
+        .modal-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .modal-close-btn {
+            background: #111111;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: #333333;
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка бренду -->
+    <header>
+        <a href="http://127.0.0.1:5500/osadchiiiy.html" class="logo">OSADCHIIY</a>
+        <nav>
+            <a href="#">Про нас</a>
+            <a href="#">Контакти</a>
+            <a href="cart.html" class="cart-link" aria-label="Кошик">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Основний контейнер -->
+    <div class="wrapper">
+        
+        <!-- Ліва колонка: Детальний огляд товару -->
+        <div class="preview-section">
+            <div class="image-viewer" id="viewer">
+                <!-- Качественне фото шорт -->
+                <img src="Images/shorts-2.png" alt="Шорти футер двунитка" id="productImage">
+                <button class="image-nav-btn prev" onclick="prevImage()">❮</button>
+                <button class="image-nav-btn next" onclick="nextImage()">❯</button>
+                <div class="image-counter"><span id="currentImage">1</span>/<span id="totalImages">1</span></div>
+            </div>
+            <div class="viewer-hint">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Наведіть курсор для детального огляду матеріалу
+            </div>
+        </div>
+
+        <!-- Права колонка: Характеристики та оплата -->
+        <div class="checkout-section">
+            <div>
+                <span class="badge">В наявності</span>
+                <h1 class="product-title">Shorts osadchiiiy</h1>
+                <p class="product-desc">
+                    Преміальні шорти вільного крою. Пошиті з куліру стрейч високої щільності (95% бавовна, 5% еластан). Тканина приємна до тіла, відмінно пропускає повітря та ідеально тримає форму навіть після багаторазового прання.
+                </p>
+
+                <div class="price-container">
+                    <span class="current-price">₴1400</span>
+                </div>
+
+                <!-- Вибір розміру -->
+                <div class="size-selector">
+                    <span class="size-label">Оберіть розмір:</span>
+                    <div class="sizes">
+                        <button class="size-btn" onclick="selectSize(this)">S</button>
+                        <button class="size-btn active" onclick="selectSize(this)">M</button>
+                        <button class="size-btn" onclick="selectSize(this)">L</button>
+                        <button class="size-btn" onclick="selectSize(this)">XL</button>
+                    </div>
+                </div>
+
+                <!-- Кнопка додавання в кошик -->
+                <button type="button" class="add-to-cart-btn" id="addToCartBtn">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Додати в кошик</span>
+                </button>
+
+                <!-- Контакт у Telegram -->
+                <form class="payment-form" id="paymentForm">
+                    <div class="input-group">
+                        <label for="fullName">Прізвище та ім'я отримувача</label>
+                        <input type="text" id="fullName" placeholder="Шевченко Андрій" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="telegram">Telegram</label>
+                        <input type="text" id="telegram" placeholder="@vasya.petrov" required>
+                    </div>
+
+                    <button type="submit" class="pay-button" id="payButton">
+                        <span>Надіслати замовлення</span>
+                    </button>
+                </form>
+
+                <div class="security-badge">
+                    <i class="fa-solid fa-shield-halved"></i> 100% безпечна оплата. Дані шифруються SSL
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Модальне вікно успішної оплати -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Оплата успішна!</h2>
+            <p>Ваше замовлення прийнято. Наш менеджер зв'яжеться з вами найближчим часом для підтвердження доставки.</p>
+            <button class="modal-close-btn" onclick="toggleModal(false)">Закрити</button>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script>
+        // Масив зображень (додавте більше фото якщо вони є)
+        const images = [
+            'Images/shorts-2.png',
+            'Images/shorts-3.png',
+            'Images/shorts-4.png'
+        ];
+        
+        let currentImageIndex = 0;
+
+        // Оновлюємо лічильник при завантаженні
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('totalImages').textContent = images.length;
+        });
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateImage();
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateImage();
+        }
+
+        function updateImage() {
+            const img = document.getElementById('productImage');
+            img.src = images[currentImageIndex];
+            document.getElementById('currentImage').textContent = currentImageIndex + 1;
+        }
+
+        // Інтерактивний вибір розміру
+        function selectSize(button) {
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        // Додавання товару в кошик
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        addToCartBtn.addEventListener('click', () => {
+            const activeSize = document.querySelector('.size-btn.active');
+            const size = activeSize ? activeSize.textContent : 'M';
+
+            addToCart({
+                id: 'shorts-osadchiiiy',
+                title: 'Shorts osadchiiiy',
+                price: 1400,
+                size: size,
+                image: 'Images/shorts-2.png'
+            });
+
+            showCartToast('Додано в кошик: Shorts osadchiiiy (' + size + ')');
+        });
+
+        // Модальне вікно
+        function toggleModal(show) {
+            const modal = document.getElementById('successModal');
+            if (show) {
+                modal.classList.add('active');
+            } else {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Емуляція процесу оплати
+        const form = document.getElementById('paymentForm');
+        const payBtn = document.getElementById('payButton');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const telegram = document.getElementById('telegram').value;
+            const activeSize = document.querySelector('.size-btn.active');
+            const size = activeSize ? activeSize.textContent : 'M';
+
+            // Візуальний лоадер на кнопці
+            payBtn.disabled = true;
+            payBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Обробка платежу...';
+
+            emailjs.send('service_p0p6kxw', 'template_sq9dl68', {
+                product_title: 'Shorts osadchiiiy',
+                full_name: fullName,
+                telegram: telegram,
+                size: size,
+                total: '₴1400'
+            }).then((response) => {
+                console.log('EmailJS SUCCESS', response.status, response.text);
+            }).catch((error) => {
+                console.error('EmailJS FAILED', error);
+            });
+
+            setTimeout(() => {
+                toggleModal(true);
+                payBtn.disabled = false;
+                payBtn.innerHTML = '<span>Оплатити 1400 UAH</span>';
+                form.reset();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <title>Osadchiiy | Магазин одягу</title>
+    <link rel="icon" type="image/jpg" href="Images/logo.jpg"> <!-- Іконка сайту -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Bad+Script&family=Tangerine&display=swap" rel="stylesheet">
+
+    <style>
+        /* Сброс стандартных отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- ЭКРАН ПРИВЕТСТВИЯ (SPLASH SCREEN) --- */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            /* Плавное исчезновение экрана */
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .splash-title {
+            color: #ffffff;
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            user-select: none;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.03); opacity: 1; }
+        }
+
+        .splash-screen.blur-out .splash-title {
+            animation: none;
+            animation: blurFade 0.9s forwards;
+        }
+
+        @keyframes blurFade {
+            from { filter: blur(0px); opacity: 1; transform: scale(1); }
+            to { filter: blur(10px); opacity: 0; transform: scale(1.05); }
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        /* --- ОСНОВНОЙ САЙТ --- */
+        /* Шапка / Навигация */
+        header {
+            background-color: #fff;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        header img {
+            height: 150px;
+            width: auto;
+            max-width: 280px;
+            object-fit: contain;
+            /* Смешивание цветов для удаления белого фона */
+            mix-blend-mode: multiply; 
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #888;
+        }
+
+        .cart-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-left: 25px;
+        }
+
+        .cart-link svg {
+            width: 24px;
+            height: 24px;
+            stroke: #333;
+            transition: stroke 0.3s, transform 0.2s;
+        }
+
+        .cart-link:hover svg {
+            stroke: #888;
+            transform: translateY(-1px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #000;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        main {
+            margin-top: 230px;
+        }
+
+        /* Главный баннер (Hero) */
+        .hero {
+            min-height: 70vh; /* Оптимальная высота баннера */
+            background: #e5e5e5; /* Серый фон баннера */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            gap: 20px; /* Контролируемый отступ между логотипом и текстом */
+            overflow: hidden; /* Предотвращает вылезание элементов */
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            margin-top: 60px;
+        }
+
+        /* Новый логотип logov3.jpg (крупный, но безопасный размер без обрезки) */
+        .hero-logo {
+            max-height: 320px; /* Корректный размер, чтобы логотип гарантированно не залезал под шапку */
+            width: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply; 
+            transition: transform 0.3s ease;
+            margin: 0;
+            margin-top: 420px;
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.02);
+        }
+
+        /* Сетка товаров */
+        .catalog {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .catalog h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 320px));
+            justify-content: center;
+            justify-items: center;
+            gap: 30px;
+        }
+
+        .product-link {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            aspect-ratio: 1;
+            background-color: transparent; 
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            overflow: hidden;
+            padding: 10px;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #000;
+            color: #fff;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            color: #000000; 
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Адаптивность под мобильные устройства */
+        @media (max-width: 768px) {
+            .splash-title { font-size: 3rem; }
+            header { padding: 20px; flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero { min-height: auto; padding: 40px 20px; gap: 15px; }
+            .hero-logo { max-height: 180px; } /* Адаптированный размер для мобилок */
+            .products-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Экран приветствия -->
+    <div class="splash-screen" id="splashScreen">
+        <h1 class="splash-title">Osadchiiy</h1>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo-container">
+            <img src="Images/logov3.jpg" alt="Osadchiiy Logo">
+        </div>
+        <nav>
+            <a href="#">Про нас</a>
+            <a href="#">Контакти</a>
+            <a href="cart.html" class="cart-link" aria-label="Кошик">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Баннер -->
+        <section class="hero">
+            <!-- Крупный новый логотип (logov3.jpg) теперь находится сверху и центрирован -->
+            <img src="Images/logov3.jpg" class="hero-logo" alt="Osadchiiy Logo Banner">
+            <!-- Текст перенесен под логотип -->
+            <h1>New drop - Limited Release</h1>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog">
+            <h2>Catalog</h2>
+            <div class="products-grid">
+                
+                <!-- Товар 1: Футболка -->
+                <a href="http://127.0.0.1:5500/shirtpay.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="Images/shirtv2.png" alt="Футболка">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-title">T-shirt osadchiiiy</div>
+                        <div class="product-price">₴1400</div>
+                    </div>
+                </a>
+
+                <!-- Товар 2: Шорты -->
+                <a href="http://127.0.0.1:5500/shortspay.html" class="product-link">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="Images/shorts-2.png" alt="Шорти">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-title">Shorts osadchiiiy</div>
+                        <div class="product-price"><color>₴1400</color></div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="cart.js"></script>
+    <script>
+        // Обработка клика по экрану приветствия
+        const splashScreen = document.getElementById('splashScreen');
+
+        splashScreen.addEventListener('click', () => {
+            // Эффект размытия
+            splashScreen.classList.add('blur-out');
+
+            // Плавное скрытие сплеш-скрина
+            setTimeout(() => {
+                splashScreen.classList.add('fade-out');
+            }, 900);
+        });
+    </script>
+</body>
+
+</html>
